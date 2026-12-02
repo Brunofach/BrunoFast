@@ -16,6 +16,16 @@ android {
         versionName = "0.1.0"
     }
 
+    // Chiave di debug fissa: così gli aggiornamenti si installano sopra la versione precedente
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false

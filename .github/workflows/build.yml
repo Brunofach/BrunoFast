@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -33,3 +35,13 @@ jobs:
         with:
           name: BrunoFast-apk
           path: BrunoFast.apk
+
+      - name: Pubblica l'APK come release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-${{ github.run_number }}"
+          gh release create "$TAG" BrunoFast.apk \
+            --title "BrunoFast build ${{ github.run_number }}" \
+            --notes "APK di debug compilato automaticamente da GitHub Actions (commit ${GITHUB_SHA::7})." \
+            --latest
